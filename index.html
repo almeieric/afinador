@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Afinador Pro" />
-  <title>Afinador & Acordes Pro — Violão</title>
+  <title>Afinador & Acordes Pro v4.0</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310b981'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23090d16' font-family='sans-serif' font-weight='bold'>%E2%99%AB</text></svg>" />
+  <link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;Afinador & Acordes Pro v4.0&quot;,&quot;short_name&quot;:&quot;Afinador Pro&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;%23090d16&quot;,&quot;theme_color&quot;:&quot;%23090d16&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2310b981'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23090d16' font-family='sans-serif' font-weight='bold'%3E%E2%99%AB%3C/text%3E%3C/svg%3E&quot;,&quot;sizes&quot;:&quot;192x192&quot;,&quot;type&quot;:&quot;image/svg+xml&quot;}]}" />
   <style>
     :root {
       --bg: #090d16;
@@ -40,17 +41,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 14px 28px;
+      padding: 12px 14px 32px;
     }
 
     .app {
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
+    /* Top Bar */
     .top-bar {
       display: flex;
       align-items: center;
@@ -59,12 +61,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 10px 14px;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
+      padding: 11px 14px;
     }
 
     .brand h1 {
@@ -74,7 +71,7 @@
     }
 
     .brand span {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -105,6 +102,7 @@
       border-radius: 50%;
       background: currentColor;
     }
+
     .btn-mic.active .dot {
       animation: pulse 1.2s infinite;
     }
@@ -114,22 +112,20 @@
       50% { opacity: 0.35; transform: scale(0.8); }
     }
 
-    .signal-box {
+    /* Signal Meter */
+    .signal-box, .panel, .settings-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-radius: 16px;
+      padding: 13px 14px;
     }
 
     .signal-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       font-size: 0.76rem;
       color: var(--muted);
+      margin-bottom: 6px;
     }
 
     .meter-track {
@@ -158,9 +154,10 @@
       line-height: 1.4;
     }
 
+    /* 3 Tabs Navigation */
     .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.15fr 1.25fr;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -172,12 +169,13 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 10px;
+      padding: 10px 6px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
+      white-space: nowrap;
     }
 
     .tab-btn.active {
@@ -186,40 +184,35 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
-    .view { display: none; flex-direction: column; gap: 12px; }
+    .view { display: none; flex-direction: column; gap: 11px; }
     .view.active { display: flex; }
 
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
+      padding: 15px 14px;
     }
 
-    .controls-row {
+    select, input[type="text"] {
       width: 100%;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    select {
-      flex: 1;
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 0.84rem;
+      padding: 10px 12px;
+      font-size: 0.85rem;
       font-weight: 600;
       outline: none;
     }
 
+    input[type="text"]::placeholder {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ==================== TAB 1: TUNER ==================== */
     .gauge-wrap {
       position: relative;
       width: 100%;
@@ -239,7 +232,7 @@
     .needle {
       transform-origin: 150px 140px;
       transform: rotate(0deg);
-      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .note-display {
@@ -248,7 +241,7 @@
     }
 
     .note-big {
-      font-size: 4.2rem;
+      font-size: 4.3rem;
       font-weight: 800;
       line-height: 1;
       letter-spacing: -0.03em;
@@ -271,15 +264,15 @@
     }
 
     .status-pill {
-      padding: 7px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       background: var(--card-2);
       color: var(--muted);
       border: 1px solid var(--border);
       text-align: center;
-      min-width: 190px;
+      min-width: 215px;
     }
 
     .status-pill.ok {
@@ -299,7 +292,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
@@ -321,19 +314,13 @@
       align-items: center;
       gap: 3px;
       cursor: pointer;
-      transition: all 0.15s;
       user-select: none;
+      transition: all 0.15s;
     }
 
-    .string-btn .num {
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
-
-    .string-btn .name {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
+    .string-btn:active { transform: scale(0.95); }
+    .string-btn .num { font-size: 0.68rem; color: var(--muted); }
+    .string-btn .name { font-size: 1.05rem; font-weight: 800; }
 
     .string-btn.detected {
       border-color: var(--blue);
@@ -350,76 +337,25 @@
       box-shadow: 0 0 0 2px var(--amber);
     }
 
-    .settings-box {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.82rem;
-    }
-
-    .setting-item {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .setting-item label {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--green);
-    }
-
-    .mini-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-secondary {
-      flex: 1;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-secondary.active {
-      border-color: var(--amber);
-      color: #fcd34d;
-    }
-
+    /* ==================== TAB 2: GUITAR CHORDS ==================== */
     .chord-hero {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .chord-name {
-      font-size: 3.6rem;
+      font-size: 3.4rem;
       font-weight: 800;
       line-height: 1.05;
       color: var(--green);
-      min-height: 62px;
+      min-height: 56px;
     }
 
     .chord-fullname {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
@@ -429,7 +365,7 @@
       grid-template-columns: repeat(12, 1fr);
       gap: 4px;
       align-items: end;
-      height: 64px;
+      height: 60px;
       padding: 8px 6px 4px;
       background: #030712;
       border-radius: 12px;
@@ -449,8 +385,8 @@
       width: 100%;
       background: var(--blue);
       border-radius: 3px 3px 0 0;
-      height: 4%;
-      transition: height 0.08s linear, background 0.15s;
+      height: 5%;
+      transition: height 0.09s linear, background 0.15s;
     }
 
     .chroma-bar.hot {
@@ -478,7 +414,7 @@
     .chord-info-side {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       align-items: flex-start;
     }
 
@@ -511,11 +447,32 @@
 
     .btn-play-chord:active { transform: scale(0.96); }
 
+    .filter-row {
+      width: 100%;
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-row input {
+      flex: 1.3;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .filter-row select {
+      flex: 1;
+      padding: 8px 8px;
+      font-size: 0.8rem;
+    }
+
     .chord-dict {
       width: 100%;
+      max-height: 185px;
+      overflow-y: auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
+      padding-right: 2px;
     }
 
     .chord-chip {
@@ -523,8 +480,8 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 9px 4px;
-      font-size: 0.84rem;
+      padding: 8px 2px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -534,6 +491,165 @@
       background: rgba(16, 185, 129, 0.2);
       color: var(--green);
     }
+
+    /* ==================== TAB 3: KEYBOARD (MIDI + MIC) ==================== */
+    .midi-badge {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .midi-badge.connected {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* Interactive 2-Octave Piano (C3 to B4 = 14 white keys) */
+    .piano-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .piano-keys {
+      position: relative;
+      width: 100%;
+      min-width: 340px;
+      height: 132px;
+      display: flex;
+      background: #030712;
+      border-radius: 10px;
+      padding: 4px;
+      border: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .key-white {
+      flex: 1;
+      height: 100%;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 0 6px 6px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 6px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      transition: background 0.08s;
+    }
+
+    .key-white.guide {
+      background: #bae6fd;
+      color: #0369a1;
+    }
+
+    .key-white.active {
+      background: var(--green) !important;
+      color: #052e16 !important;
+      transform: translateY(2px);
+    }
+
+    .key-black {
+      position: absolute;
+      top: 4px;
+      width: 4.6%;
+      height: 60%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 0 0 5px 5px;
+      z-index: 2;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4px;
+      font-size: 0.55rem;
+      font-weight: 700;
+      color: #94a3b8;
+      transition: background 0.08s;
+    }
+
+    .key-black.guide {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .key-black.active {
+      background: var(--green) !important;
+      color: #052e16 !important;
+      transform: translateY(2px);
+    }
+
+    .kb-controls-row {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .kb-controls-row select {
+      flex: 1;
+    }
+
+    /* Settings */
+    .settings-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .setting-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .setting-item label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary.active {
+      border-color: var(--amber);
+      color: #fcd34d;
+    }
   </style>
 </head>
 <body>
@@ -541,8 +657,8 @@
     <!-- Top Bar -->
     <div class="top-bar">
       <div class="brand">
-        <h1>Afinador & Acordes</h1>
-        <span id="wakeStatus">Toque em Ativar Mic ou Simular</span>
+        <h1>Afinador & Acordes Pro</h1>
+        <span id="wakeStatus">v4.0 • Violão + Teclado MIDI</span>
       </div>
       <button id="btnMic" class="btn-mic">
         <span class="dot"></span>
@@ -550,7 +666,7 @@
       </button>
     </div>
 
-    <!-- Error / Permission Box -->
+    <!-- Error Banner -->
     <div id="errorBox" class="error-banner"></div>
 
     <!-- Input Signal Meter -->
@@ -564,27 +680,25 @@
       </div>
     </div>
 
-    <!-- Tabs -->
+    <!-- 3 Navigation Tabs -->
     <div class="tabs">
       <button class="tab-btn active" data-tab="tuner">Afinador</button>
-      <button class="tab-btn" data-tab="chords">Identificar Acordes</button>
+      <button class="tab-btn" data-tab="chords">Acordes Violão</button>
+      <button class="tab-btn" data-tab="keyboard">Teclado (MIDI + Mic)</button>
     </div>
 
-    <!-- ==================== VIEW 1: TUNER ==================== -->
+    <!-- ==================== TAB 1: AFINADOR PURO ==================== -->
     <div id="view-tuner" class="view active">
       <div class="panel">
-        <div class="controls-row">
-          <select id="tuningPreset" aria-label="Modo de Afinação">
-            <option value="standard">Padrão (E A D G B E)</option>
-            <option value="dropd">Drop D (D A D G B E)</option>
-            <option value="halfstep">Meio Tom Abaixo (Eb Ab Db Gb Bb Eb)</option>
-            <option value="fullstep">1 Tom Abaixo (D G C F A D)</option>
-            <option value="openg">Open G (D G D G B D)</option>
-            <option value="chromatic">Cromático (Todas as Notas)</option>
-          </select>
-        </div>
+        <select id="tuningPreset" aria-label="Modo de Afinação">
+          <option value="standard">Padrão (E A D G B E)</option>
+          <option value="dropd">Drop D (D A D G B E)</option>
+          <option value="halfstep">Meio Tom Abaixo (Eb Ab Db Gb Bb Eb)</option>
+          <option value="fullstep">1 Tom Abaixo (D G C F A D)</option>
+          <option value="openg">Open G (D G D G B D)</option>
+          <option value="chromatic">Cromático (Todas as Notas)</option>
+        </select>
 
-        <!-- Arc Gauge -->
         <div class="gauge-wrap">
           <svg class="gauge-svg" viewBox="0 0 300 155">
             <path d="M 30 140 A 120 120 0 0 1 270 140" fill="none" stroke="#1f2937" stroke-width="14" stroke-linecap="round" />
@@ -607,14 +721,14 @@
         <div id="tuneInstruction" class="status-pill">Aguardando som...</div>
 
         <div class="strings-header">
-          <span>Toque para ouvir • Segure para travar</span>
+          <span>Toque na corda p/ ouvir • Segure p/ travar</span>
           <span id="lockLabel">Auto</span>
         </div>
         <div id="stringsGrid" class="strings-grid"></div>
       </div>
     </div>
 
-    <!-- ==================== VIEW 2: CHORDS ==================== -->
+    <!-- ==================== TAB 2: ACORDES VIOLÃO (48 VARIAÇÕES) ==================== -->
     <div id="view-chords" class="view">
       <div class="panel">
         <div class="chord-hero">
@@ -622,12 +736,10 @@
           <div id="detectedChordFull" class="chord-fullname">Toque um acorde limpo no violão</div>
         </div>
 
-        <!-- 12-note Chroma Visualizer -->
         <div id="chromaBars" class="chroma-bars"></div>
 
-        <!-- Chord Diagram & Audio -->
         <div class="fretboard-card">
-          <svg id="chordSvg" width="120" height="145" viewBox="0 0 120 145"></svg>
+          <svg id="chordSvg" width="124" height="148" viewBox="0 0 124 148"></svg>
           <div class="chord-info-side">
             <strong id="diagramTitle" style="font-size:1.1rem;">Acorde: C</strong>
             <div id="diagramNotes" class="notes-badges"></div>
@@ -635,21 +747,56 @@
           </div>
         </div>
 
-        <div class="strings-header">
-          <span>Dicionário Rápido (clique para ver/ouvir)</span>
+        <div class="filter-row">
+          <input id="chordSearch" type="text" placeholder="Buscar acorde (ex: F#m7, Bb, Gsus4)..." />
+          <select id="chordTypeFilter" aria-label="Filtrar tipo de acorde">
+            <option value="all">Todos (48)</option>
+            <option value="maj">Maiores</option>
+            <option value="min">Menores</option>
+            <option value="7">Com 7ª (7/m7/maj7)</option>
+            <option value="sus">Suspensos (sus2/sus4)</option>
+          </select>
         </div>
+
         <div id="chordDict" class="chord-dict"></div>
       </div>
     </div>
 
-    <!-- Calibration & Diagnostics -->
+    <!-- ==================== TAB 3: TECLADO (MIDI + MIC) ==================== -->
+    <div id="view-keyboard" class="view">
+      <div class="panel">
+        <div id="midiStatusBadge" class="midi-badge">
+          <span id="midiDeviceName">🎹 Modo Microfone / Clique</span>
+          <span id="midiSustainFlag">Sustain: Off</span>
+        </div>
+
+        <div class="chord-hero">
+          <div id="kbDetectedChord" class="chord-name">--</div>
+          <div id="kbDetectedSub" class="chord-fullname">Toque teclas no MIDI, na tela ou use o Mic</div>
+        </div>
+
+        <div id="kbNotesBadges" class="notes-badges" style="justify-content:center; min-height:24px;"></div>
+
+        <!-- 2-Octave Virtual Keyboard (C3 to B4) -->
+        <div class="piano-wrap">
+          <div id="pianoKeys" class="piano-keys"></div>
+        </div>
+
+        <div class="kb-controls-row">
+          <select id="kbChordSelect" aria-label="Selecionar acorde no teclado"></select>
+          <button id="btnPlayKbChord" class="btn-play-chord">🔊 Ouvir no Teclado</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings & Diagnostics -->
     <div class="settings-box">
       <div class="setting-item">
         <label for="sensRange">
           <span>Sensibilidade do Microfone</span>
-          <span id="sensVal">Média</span>
+          <span id="sensVal">Alta</span>
         </label>
-        <input id="sensRange" type="range" min="1" max="100" value="72" />
+        <input id="sensRange" type="range" min="1" max="100" value="80" />
       </div>
 
       <div class="setting-item" id="deviceRow" style="display:none;">
@@ -665,7 +812,9 @@
   </div>
 
   <script>
+    // ==================== CONSTANTES MUSICAIS ====================
     const NOTE_STRINGS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const NOTE_DISPLAY_PT = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
 
     const TUNINGS = {
       standard: [
@@ -711,44 +860,147 @@
       chromatic: []
     };
 
-    // Standard tuning open string MIDI numbers: E2=40, A2=45, D3=50, G3=55, B3=59, E4=64
-    const STANDARD_OPEN_MIDI = [40, 45, 50, 55, 59, 64];
-
+    // ==================== 48 ACORDES DE VIOLÃO (TODOS OS 12 TONS) ====================
     const CHORD_SHAPES = {
-      "C":   { full: "Dó Maior",        notes: ["C", "E", "G"],       frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0] },
-      "C7":  { full: "Dó com Sétima",   notes: ["C", "E", "G", "A#"], frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0] },
-      "D":   { full: "Ré Maior",        notes: ["D", "F#", "A"],      frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2] },
-      "Dm":  { full: "Ré Menor",        notes: ["D", "F", "A"],       frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1] },
-      "D7":  { full: "Ré com Sétima",   notes: ["D", "F#", "A", "C"], frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3] },
-      "E":   { full: "Mi Maior",        notes: ["E", "G#", "B"],      frets: [0, 2, 2, 1, 0, 0], fingers: [0, 2, 3, 1, 0, 0] },
-      "Em":  { full: "Mi Menor",        notes: ["E", "G", "B"],       frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0] },
-      "E7":  { full: "Mi com Sétima",   notes: ["E", "G#", "B", "D"], frets: [0, 2, 0, 1, 0, 0], fingers: [0, 2, 0, 1, 0, 0] },
-      "F":   { full: "Fá Maior",        notes: ["F", "A", "C"],       frets: [1, 3, 3, 2, 1, 1], fingers: [1, 3, 4, 2, 1, 1] },
-      "Fm":  { full: "Fá Menor",        notes: ["F", "G#", "C"],      frets: [1, 3, 3, 1, 1, 1], fingers: [1, 3, 4, 1, 1, 1] },
-      "G":   { full: "Sol Maior",       notes: ["G", "B", "D"],       frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3] },
-      "G7":  { full: "Sol com Sétima",  notes: ["G", "B", "D", "F"],  frets: [3, 2, 0, 0, 0, 1], fingers: [3, 2, 0, 0, 0, 1] },
-      "A":   { full: "Lá Maior",        notes: ["A", "C#", "E"],      frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0] },
-      "Am":  { full: "Lá Menor",        notes: ["A", "C", "E"],       frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0] },
-      "A7":  { full: "Lá com Sétima",   notes: ["A", "C#", "E", "G"], frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 2, 0, 3, 0] },
-      "Bm":  { full: "Si Menor",        notes: ["B", "D", "F#"],      frets: [-1, 2, 4, 4, 3, 2], fingers: [0, 1, 3, 4, 2, 1] },
-      "B7":  { full: "Si com Sétima",   notes: ["B", "D#", "F#", "A"],frets: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4] }
+      // C (Dó)
+      "C":     { type: "maj", full: "Dó Maior",          notes: ["C", "E", "G"],        frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0] },
+      "Cm":    { type: "min", full: "Dó Menor",          notes: ["C", "D#", "G"],       frets: [-1, 3, 5, 5, 4, 3], fingers: [0, 1, 3, 4, 2, 1] },
+      "C7":    { type: "7",   full: "Dó com Sétima",     notes: ["C", "E", "G", "A#"],  frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0] },
+      "Cm7":   { type: "7",   full: "Dó Menor c/ 7ª",    notes: ["C", "D#", "G", "A#"], frets: [-1, 3, 5, 3, 4, 3], fingers: [0, 1, 3, 1, 2, 1] },
+      "Cmaj7": { type: "7",   full: "Dó c/ 7ª Maior",    notes: ["C", "E", "G", "B"],   frets: [-1, 3, 2, 0, 0, 0], fingers: [0, 3, 2, 0, 0, 0] },
+      "Csus4": { type: "sus", full: "Dó Suspenso 4ª",    notes: ["C", "F", "G"],        frets: [-1, 3, 3, 0, 1, 1], fingers: [0, 3, 4, 0, 1, 2] },
+
+      // C# (Dó Sustenido)
+      "C#":    { type: "maj", full: "Dó# Maior",         notes: ["C#", "F", "G#"],      frets: [-1, 4, 6, 6, 6, 4], fingers: [0, 1, 2, 3, 4, 1] },
+      "C#m":   { type: "min", full: "Dó# Menor",         notes: ["C#", "E", "G#"],      frets: [-1, 4, 6, 6, 5, 4], fingers: [0, 1, 3, 4, 2, 1] },
+      "C#m7":  { type: "7",   full: "Dó# Menor c/ 7ª",   notes: ["C#", "E", "G#", "B"], frets: [-1, 4, 6, 4, 5, 4], fingers: [0, 1, 3, 1, 2, 1] },
+
+      // D (Ré)
+      "D":     { type: "maj", full: "Ré Maior",          notes: ["D", "F#", "A"],       frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2] },
+      "Dm":    { type: "min", full: "Ré Menor",          notes: ["D", "F", "A"],        frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1] },
+      "D7":    { type: "7",   full: "Ré com Sétima",     notes: ["D", "F#", "A", "C"],  frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3] },
+      "Dm7":   { type: "7",   full: "Ré Menor c/ 7ª",    notes: ["D", "F", "A", "C"],   frets: [-1, -1, 0, 2, 1, 1], fingers: [0, 0, 0, 2, 1, 1] },
+      "Dmaj7": { type: "7",   full: "Ré c/ 7ª Maior",    notes: ["D", "F#", "A", "C#"], frets: [-1, -1, 0, 2, 2, 2], fingers: [0, 0, 0, 1, 2, 3] },
+      "Dsus2": { type: "sus", full: "Ré Suspenso 2ª",    notes: ["D", "E", "A"],        frets: [-1, -1, 0, 2, 3, 0], fingers: [0, 0, 0, 1, 3, 0] },
+      "Dsus4": { type: "sus", full: "Ré Suspenso 4ª",    notes: ["D", "G", "A"],        frets: [-1, -1, 0, 2, 3, 3], fingers: [0, 0, 0, 1, 2, 3] },
+
+      // Eb (Mi Bemol)
+      "Eb":    { type: "maj", full: "Mi Bemol Maior",    notes: ["D#", "G", "A#"],      frets: [-1, 6, 8, 8, 8, 6], fingers: [0, 1, 2, 3, 4, 1] },
+      "Ebm":   { type: "min", full: "Mi Bemol Menor",    notes: ["D#", "F#", "A#"],     frets: [-1, 6, 8, 8, 7, 6], fingers: [0, 1, 3, 4, 2, 1] },
+
+      // E (Mi)
+      "E":     { type: "maj", full: "Mi Maior",          notes: ["E", "G#", "B"],       frets: [0, 2, 2, 1, 0, 0], fingers: [0, 2, 3, 1, 0, 0] },
+      "Em":    { type: "min", full: "Mi Menor",          notes: ["E", "G", "B"],        frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0] },
+      "E7":    { type: "7",   full: "Mi com Sétima",     notes: ["E", "G#", "B", "D"],  frets: [0, 2, 0, 1, 0, 0], fingers: [0, 2, 0, 1, 0, 0] },
+      "Em7":   { type: "7",   full: "Mi Menor c/ 7ª",    notes: ["E", "G", "B", "D"],   frets: [0, 2, 2, 0, 3, 0], fingers: [0, 1, 2, 0, 3, 0] },
+      "Emaj7": { type: "7",   full: "Mi c/ 7ª Maior",    notes: ["E", "G#", "B", "D#"], frets: [0, 2, 1, 1, 0, 0], fingers: [0, 3, 1, 2, 0, 0] },
+
+      // F (Fá)
+      "F":     { type: "maj", full: "Fá Maior",          notes: ["F", "A", "C"],        frets: [1, 3, 3, 2, 1, 1], fingers: [1, 3, 4, 2, 1, 1] },
+      "Fm":    { type: "min", full: "Fá Menor",          notes: ["F", "G#", "C"],       frets: [1, 3, 3, 1, 1, 1], fingers: [1, 3, 4, 1, 1, 1] },
+      "F7":    { type: "7",   full: "Fá com Sétima",     notes: ["F", "A", "C", "D#"],  frets: [1, 3, 1, 2, 1, 1], fingers: [1, 3, 1, 2, 1, 1] },
+      "Fm7":   { type: "7",   full: "Fá Menor c/ 7ª",    notes: ["F", "G#", "C", "D#"], frets: [1, 3, 1, 1, 1, 1], fingers: [1, 3, 1, 1, 1, 1] },
+      "Fmaj7": { type: "7",   full: "Fá c/ 7ª Maior",    notes: ["F", "A", "C", "E"],   frets: [-1, -1, 3, 2, 1, 0], fingers: [0, 0, 3, 2, 1, 0] },
+
+      // F# (Fá Sustenido)
+      "F#":    { type: "maj", full: "Fá# Maior",         notes: ["F#", "A#", "C#"],     frets: [2, 4, 4, 3, 2, 2], fingers: [1, 3, 4, 2, 1, 1] },
+      "F#m":   { type: "min", full: "Fá# Menor",         notes: ["F#", "A", "C#"],      frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1] },
+      "F#7":   { type: "7",   full: "Fá# com Sétima",    notes: ["F#", "A#", "C#", "E"],frets: [2, 4, 2, 3, 2, 2], fingers: [1, 3, 1, 2, 1, 1] },
+      "F#m7":  { type: "7",   full: "Fá# Menor c/ 7ª",   notes: ["F#", "A", "C#", "E"], frets: [2, 4, 2, 2, 2, 2], fingers: [1, 3, 1, 1, 1, 1] },
+
+      // G (Sol)
+      "G":     { type: "maj", full: "Sol Maior",         notes: ["G", "B", "D"],        frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3] },
+      "Gm":    { type: "min", full: "Sol Menor",         notes: ["G", "A#", "D"],       frets: [3, 5, 5, 3, 3, 3], fingers: [1, 3, 4, 1, 1, 1] },
+      "G7":    { type: "7",   full: "Sol com Sétima",    notes: ["G", "B", "D", "F"],   frets: [3, 2, 0, 0, 0, 1], fingers: [3, 2, 0, 0, 0, 1] },
+      "Gm7":   { type: "7",   full: "Sol Menor c/ 7ª",   notes: ["G", "A#", "D", "F"],  frets: [3, 5, 3, 3, 3, 3], fingers: [1, 3, 1, 1, 1, 1] },
+      "Gmaj7": { type: "7",   full: "Sol c/ 7ª Maior",   notes: ["G", "B", "D", "F#"],  frets: [3, 2, 0, 0, 0, 2], fingers: [3, 2, 0, 0, 0, 1] },
+      "Gsus4": { type: "sus", full: "Sol Suspenso 4ª",   notes: ["G", "C", "D"],        frets: [3, 3, 0, 0, 1, 3], fingers: [2, 3, 0, 0, 1, 4] },
+
+      // Ab (Lá Bemol)
+      "Ab":    { type: "maj", full: "Lá Bemol Maior",    notes: ["G#", "C", "D#"],      frets: [4, 6, 6, 5, 4, 4], fingers: [1, 3, 4, 2, 1, 1] },
+      "Abm":   { type: "min", full: "Lá Bemol Menor",    notes: ["G#", "B", "D#"],      frets: [4, 6, 6, 4, 4, 4], fingers: [1, 3, 4, 1, 1, 1] },
+
+      // A (Lá)
+      "A":     { type: "maj", full: "Lá Maior",          notes: ["A", "C#", "E"],       frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0] },
+      "Am":    { type: "min", full: "Lá Menor",          notes: ["A", "C", "E"],        frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0] },
+      "A7":    { type: "7",   full: "Lá com Sétima",     notes: ["A", "C#", "E", "G"],  frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 2, 0, 3, 0] },
+      "Am7":   { type: "7",   full: "Lá Menor c/ 7ª",    notes: ["A", "C", "E", "G"],   frets: [-1, 0, 2, 0, 1, 0], fingers: [0, 0, 2, 0, 1, 0] },
+      "Amaj7": { type: "7",   full: "Lá c/ 7ª Maior",    notes: ["A", "C#", "E", "G#"], frets: [-1, 0, 2, 1, 2, 0], fingers: [0, 0, 2, 1, 3, 0] },
+      "Asus2": { type: "sus", full: "Lá Suspenso 2ª",    notes: ["A", "B", "E"],        frets: [-1, 0, 2, 2, 0, 0], fingers: [0, 0, 1, 2, 0, 0] },
+      "Asus4": { type: "sus", full: "Lá Suspenso 4ª",    notes: ["A", "D", "E"],        frets: [-1, 0, 2, 2, 3, 0], fingers: [0, 0, 1, 2, 3, 0] },
+
+      // Bb (Si Bemol)
+      "Bb":    { type: "maj", full: "Si Bemol Maior",    notes: ["A#", "D", "F"],       frets: [-1, 1, 3, 3, 3, 1], fingers: [0, 1, 2, 3, 4, 1] },
+      "Bbm":   { type: "min", full: "Si Bemol Menor",    notes: ["A#", "C#", "F"],      frets: [-1, 1, 3, 3, 2, 1], fingers: [0, 1, 3, 4, 2, 1] },
+      "Bb7":   { type: "7",   full: "Si Bemol c/ 7ª",    notes: ["A#", "D", "F", "G#"], frets: [-1, 1, 3, 1, 3, 1], fingers: [0, 1, 3, 1, 4, 1] },
+
+      // B (Si)
+      "B":     { type: "maj", full: "Si Maior",          notes: ["B", "D#", "F#"],      frets: [-1, 2, 4, 4, 4, 2], fingers: [0, 1, 2, 3, 4, 1] },
+      "Bm":    { type: "min", full: "Si Menor",          notes: ["B", "D", "F#"],       frets: [-1, 2, 4, 4, 3, 2], fingers: [0, 1, 3, 4, 2, 1] },
+      "B7":    { type: "7",   full: "Si com Sétima",     notes: ["B", "D#", "F#", "A"], frets: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4] },
+      "Bm7":   { type: "7",   full: "Si Menor c/ 7ª",    notes: ["B", "D", "F#", "A"],  frets: [-1, 2, 4, 2, 3, 2], fingers: [0, 1, 3, 1, 2, 1] }
     };
 
+    const CHORD_KEYS = Object.keys(CHORD_SHAPES);
+    const OPEN_STRING_FREQS = [82.41, 110.00, 146.83, 196.00, 246.94, 329.63];
+
+    // Fórmula de intervalos para reconhecimento polifônico MIDI instantâneo
+    const MIDI_CHORD_FORMULAS = [
+      { suffix: "",       full: "Maior",           intervals: [0, 4, 7] },
+      { suffix: "m",      full: "Menor",           intervals: [0, 3, 7] },
+      { suffix: "7",      full: "Dominante c/ 7ª", intervals: [0, 4, 7, 10] },
+      { suffix: "maj7",   full: "com 7ª Maior",    intervals: [0, 4, 7, 11] },
+      { suffix: "m7",     full: "Menor c/ 7ª",     intervals: [0, 3, 7, 10] },
+      { suffix: "m(maj7)",full: "Menor c/ 7M",     intervals: [0, 3, 7, 11] },
+      { suffix: "dim",    full: "Diminuto",        intervals: [0, 3, 6] },
+      { suffix: "dim7",   full: "Diminuto c/ 7ª",  intervals: [0, 3, 6, 9] },
+      { suffix: "m7b5",   full: "Meio-Diminuto",   intervals: [0, 3, 6, 10] },
+      { suffix: "aug",    full: "Aumentado",       intervals: [0, 4, 8] },
+      { suffix: "sus2",   full: "Suspenso 2ª",     intervals: [0, 2, 7] },
+      { suffix: "sus4",   full: "Suspenso 4ª",     intervals: [0, 5, 7] },
+      { suffix: "6",      full: "com Sexta",       intervals: [0, 4, 7, 9] },
+      { suffix: "m6",     full: "Menor c/ 6ª",     intervals: [0, 3, 7, 9] },
+      { suffix: "add9",   full: "com Nona Add",    intervals: [0, 2, 4, 7] },
+      { suffix: "9",      full: "Dominante c/ 9ª", intervals: [0, 2, 4, 7, 10] }
+    ];
+
+    // ==================== ESTADO ====================
     let audioCtx = null;
     let analyser = null;
     let mediaStream = null;
     let rafId = null;
     let isListening = false;
     let isSimulating = false;
-    let simStartTime = 0;
+    let simPhase = 0;
+    let simChordTimer = 0;
+    let simChordIdx = 0;
+
     let activeTab = "tuner";
     let currentTuning = "standard";
     let lockedStringIndex = null;
     let selectedChordKey = "C";
     let wakeLock = null;
-    let smoothFreq = 0;
-    let chordHistory = [];
 
+    // Afinador isolado (2s hold)
+    let smoothFreq = 0;
+    let lastValidTime = 0;
+    const HOLD_MS = 2000;
+
+    // Acordes violão isolado
+    let chordHistory = [];
+    let lastChordHoldTime = 0;
+    let stableChordName = null;
+
+    // MIDI & Teclado Virtual
+    let midiAccess = null;
+    let midiConnectedName = "";
+    const heldMidiNotes = new Set();
+    const sustainedMidiNotes = new Set();
+    const mousePressedNotes = new Set();
+    let sustainPedalDown = false;
+    let kbGuidePitchClasses = new Set();
+
+    // ==================== DOM REFS ====================
     const btnMic = document.getElementById("btnMic");
     const btnMicText = document.getElementById("btnMicText");
     const errorBox = document.getElementById("errorBox");
@@ -769,6 +1021,7 @@
     const btnUnlockLock = document.getElementById("btnUnlockLock");
     const lockLabel = document.getElementById("lockLabel");
 
+    // Guitar Chords DOM
     const detectedChordEl = document.getElementById("detectedChord");
     const detectedChordFullEl = document.getElementById("detectedChordFull");
     const chromaBarsEl = document.getElementById("chromaBars");
@@ -776,42 +1029,68 @@
     const diagramTitle = document.getElementById("diagramTitle");
     const diagramNotes = document.getElementById("diagramNotes");
     const btnPlayChord = document.getElementById("btnPlayChord");
+    const chordSearch = document.getElementById("chordSearch");
+    const chordTypeFilter = document.getElementById("chordTypeFilter");
     const chordDict = document.getElementById("chordDict");
 
+    // Keyboard DOM
+    const midiStatusBadge = document.getElementById("midiStatusBadge");
+    const midiDeviceName = document.getElementById("midiDeviceName");
+    const midiSustainFlag = document.getElementById("midiSustainFlag");
+    const kbDetectedChord = document.getElementById("kbDetectedChord");
+    const kbDetectedSub = document.getElementById("kbDetectedSub");
+    const kbNotesBadges = document.getElementById("kbNotesBadges");
+    const pianoKeysEl = document.getElementById("pianoKeys");
+    const kbChordSelect = document.getElementById("kbChordSelect");
+    const btnPlayKbChord = document.getElementById("btnPlayKbChord");
+
+    // ==================== INIT UI ====================
     function initUI() {
+      // Barras Chroma
       NOTE_STRINGS.forEach((n, idx) => {
         const col = document.createElement("div");
         col.className = "chroma-col";
-        col.innerHTML = `<div class="chroma-bar" id="cbar-${idx}"></div><span class="chroma-lbl">${n}</span>`;
+        col.innerHTML = `<div class="chroma-bar" id="cbar-${idx}"></div><span class="chroma-lbl">${NOTE_DISPLAY_PT[idx]}</span>`;
         chromaBarsEl.appendChild(col);
       });
 
-      Object.keys(CHORD_SHAPES).forEach(key => {
-        const btn = document.createElement("button");
-        btn.className = "chord-chip" + (key === selectedChordKey ? " selected" : "");
-        btn.textContent = key;
-        btn.dataset.chord = key;
-        btn.onclick = () => {
-          selectChordDiagram(key);
-          playChordSound(key);
-        };
-        chordDict.appendChild(btn);
-      });
-
+      renderChordDict();
       renderStrings();
       selectChordDiagram("C");
+      buildPianoKeyboard();
+      initWebMIDI();
     }
 
+    // ==================== TABS ISOLATION ====================
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        const nextTab = btn.dataset.tab;
+        if (nextTab === activeTab) return;
+
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
         btn.classList.add("active");
-        activeTab = btn.dataset.tab;
+        activeTab = nextTab;
         document.getElementById(`view-${activeTab}`).classList.add("active");
+
+        if (analyser) {
+          analyser.fftSize = (activeTab === "tuner") ? 4096 : 8192;
+        }
+
+        smoothFreq = 0;
+        lastValidTime = 0;
+        chordHistory = [];
+        lastChordHoldTime = 0;
+        stableChordName = null;
+        resetTunerUI();
+        resetChordUI();
+        if (activeTab === "keyboard") {
+          updateKeyboardAnalysis();
+        }
       });
     });
 
+    // ==================== TUNER STRINGS ====================
     function renderStrings() {
       stringsGrid.innerHTML = "";
       const list = TUNINGS[currentTuning];
@@ -835,7 +1114,7 @@
             longPressed = true;
             lockedStringIndex = (lockedStringIndex === idx) ? null : idx;
             updateLockUI();
-          }, 420);
+          }, 450);
         });
 
         btn.addEventListener("pointerup", () => {
@@ -854,7 +1133,7 @@
     }
 
     function updateLockUI() {
-      const list = TUNINGS[currentTuning] || [];
+      const list = TUNINGS[currentTuning];
       document.querySelectorAll(".string-btn").forEach((b, i) => {
         b.classList.toggle("locked", lockedStringIndex === i);
       });
@@ -881,151 +1160,49 @@
 
     sensRange.addEventListener("input", () => {
       const v = Number(sensRange.value);
-      sensVal.textContent = v > 75 ? "Alta" : v > 40 ? "Média" : "Baixa";
+      sensVal.textContent = v > 70 ? "Alta" : v > 35 ? "Média" : "Baixa";
     });
 
-    function getMinRms() {
-      const v = Number(sensRange.value);
-      return 0.045 - (v / 100) * 0.041; // ~0.004 to 0.045
-    }
-
-    function ensureAudioContext() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function playReferenceTone(freq) {
-      try {
-        const ctx = ensureAudioContext();
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const filter = ctx.createBiquadFilter();
-
-        osc.type = "triangle";
-        osc2.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        osc2.frequency.setValueAtTime(freq * 2, now);
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(freq * 5, now);
-        filter.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 1.4);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.28, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.5);
-
-        const subGain = ctx.createGain();
-        subGain.gain.setValueAtTime(0.08, now);
-
-        osc.connect(filter);
-        osc2.connect(subGain);
-        subGain.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(now);
-        osc2.start(now);
-        osc.stop(now + 1.55);
-        osc2.stop(now + 1.55);
-      } catch (e) {}
-    }
-
-    function midiToFreq(midi) {
-      return 440 * Math.pow(2, (midi - 69) / 12);
-    }
-
-    function playChordSound(chordKey) {
-      const shape = CHORD_SHAPES[chordKey];
-      if (!shape) return;
-      try {
-        const ctx = ensureAudioContext();
-        const now = ctx.currentTime;
-
-        shape.frets.forEach((fret, idx) => {
-          if (fret < 0) return;
-          const midi = STANDARD_OPEN_MIDI[idx] + fret;
-          const freq = midiToFreq(midi);
-          const startTime = now + idx * 0.065;
-
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          const filter = ctx.createBiquadFilter();
-
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, startTime);
-
-          filter.type = "lowpass";
-          filter.frequency.setValueAtTime(freq * 5, startTime);
-          filter.frequency.exponentialRampToValueAtTime(freq * 1.4, startTime + 1.4);
-
-          gain.gain.setValueAtTime(0.001, startTime);
-          gain.gain.linearRampToValueAtTime(0.16, startTime + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, startTime + 1.5);
-
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(ctx.destination);
-
-          osc.start(startTime);
-          osc.stop(startTime + 1.55);
-        });
-      } catch (e) {}
-    }
-
-    btnPlayChord.addEventListener("click", () => {
-      playChordSound(selectedChordKey);
-    });
-
+    // ==================== WAKE LOCK & MICROPHONE ====================
     async function requestWakeLock() {
       try {
         if ("wakeLock" in navigator) {
           wakeLock = await navigator.wakeLock.request("screen");
-          wakeStatus.textContent = "Microfone ativo • Tela mantida acesa";
-        } else {
-          wakeStatus.textContent = "Microfone ativo";
+          wakeStatus.textContent = "v4.0 • Tela mantida acesa";
         }
-      } catch (_) {
-        wakeStatus.textContent = "Microfone ativo";
-      }
+      } catch (_) {}
     }
 
     async function startMic(deviceId = null) {
       errorBox.style.display = "none";
       try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error("API de microfone indisponível neste contexto (use HTTPS ou o botão Simular).");
+          throw new Error("API de microfone bloqueada neste contexto (use HTTPS ou Simular Som).");
         }
 
         if (mediaStream) {
           mediaStream.getTracks().forEach(t => t.stop());
         }
 
-        const constraints = {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
           audio: {
             deviceId: deviceId ? { exact: deviceId } : undefined,
             echoCancellation: false,
             noiseSuppression: false,
             autoGainControl: false
           }
-        };
+        });
 
-        mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
-        const ctx = ensureAudioContext();
-        if (ctx.state === "suspended") {
-          await ctx.resume();
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          await audioCtx.resume();
         }
 
-        const source = ctx.createMediaStreamSource(mediaStream);
-        analyser = ctx.createAnalyser();
-        analyser.fftSize = 8192;
-        analyser.smoothingTimeConstant = 0.25;
+        const source = audioCtx.createMediaStreamSource(mediaStream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = (activeTab === "tuner") ? 4096 : 8192;
         source.connect(analyser);
 
         isListening = true;
@@ -1039,7 +1216,8 @@
         if (rafId) cancelAnimationFrame(rafId);
         loop();
       } catch (err) {
-        showError(`Microfone bloqueado ou indisponível (${err.message || err.name}). Você pode usar "Simular Som (Teste)" abaixo.`);
+        errorBox.textContent = `Erro no microfone: ${err.message || err.name}. Você pode testar todas as abas usando "Simular Som (Teste)" ou conectar um teclado MIDI.`;
+        errorBox.style.display = "block";
       }
     }
 
@@ -1058,10 +1236,12 @@
       btnMic.classList.remove("active");
       btnMicText.textContent = "Ativar Mic";
       btnSim.classList.remove("active");
-      wakeStatus.textContent = "Toque em Ativar Mic ou Simular";
+      wakeStatus.textContent = "v4.0 • Violão + Teclado MIDI";
       meterFill.style.width = "0%";
       signalDb.textContent = "0%";
-      resetTunerVisuals();
+      resetTunerUI();
+      resetChordUI();
+      if (activeTab === "keyboard") updateKeyboardAnalysis();
     }
 
     async function populateMicDevices() {
@@ -1106,8 +1286,8 @@
       btnSim.classList.toggle("active", isSimulating);
       if (isSimulating) {
         errorBox.style.display = "none";
-        simStartTime = performance.now();
-        wakeStatus.textContent = "Modo de simulação ativo";
+        wakeStatus.textContent = "v4.0 • Simulação ativa";
+        simChordTimer = performance.now();
         if (rafId) cancelAnimationFrame(rafId);
         loop();
       } else {
@@ -1115,20 +1295,18 @@
       }
     });
 
-    function showError(msg) {
-      errorBox.textContent = msg;
-      errorBox.style.display = "block";
-    }
-
+    // ==================== ENGINE 1: AFINADOR PURO ====================
     function autoCorrelate(buf, sampleRate, minRms) {
       let size = buf.length;
       let rms = 0;
       for (let i = 0; i < size; i++) {
-        const v = buf[i];
-        rms += v * v;
+        rms += buf[i] * buf[i];
       }
       rms = Math.sqrt(rms / size);
-      updateMeter(rms);
+
+      const pct = Math.min(100, Math.round(rms * 450));
+      meterFill.style.width = `${pct}%`;
+      signalDb.textContent = `${pct}%`;
 
       if (rms < minRms) return -1;
 
@@ -1155,8 +1333,8 @@
       while (d < size - 1 && c[d] > c[d + 1]) d++;
 
       let maxval = -1, maxpos = -1;
-      const minLag = Math.floor(sampleRate / 1050);
-      const maxLag = Math.min(size - 1, Math.floor(sampleRate / 60));
+      const minLag = Math.floor(sampleRate / 1000);
+      const maxLag = Math.min(size - 1, Math.floor(sampleRate / 65));
 
       for (let i = Math.max(d, minLag); i <= maxLag; i++) {
         if (c[i] > maxval) {
@@ -1178,127 +1356,146 @@
       return sampleRate / T0;
     }
 
-    function updateMeter(rms) {
-      const pct = Math.min(100, Math.round(rms * 420));
-      meterFill.style.width = `${pct}%`;
-      signalDb.textContent = `${pct}%`;
-    }
-
-    function freqToNoteInfo(freq) {
-      const midiFloat = 69 + 12 * Math.log2(freq / 440);
-      const midiRound = Math.round(midiFloat);
-      const cents = Math.round((midiFloat - midiRound) * 100);
-      const noteIndex = ((midiRound % 12) + 12) % 12;
-      const octave = Math.floor(midiRound / 12) - 1;
-      const targetFreq = 440 * Math.pow(2, (midiRound - 69) / 12);
-      return {
-        note: NOTE_STRINGS[noteIndex],
-        noteIndex,
-        octave,
-        targetFreq,
-        cents
-      };
-    }
-
-    function updateTunerFromFreq(rawFreq) {
-      if (!rawFreq || rawFreq <= 0) {
-        resetTunerVisuals();
+    function runTunerEngine(now) {
+      if (isSimulating) {
+        simPhase += 0.03;
+        const list = TUNINGS[currentTuning];
+        const baseFreq = (lockedStringIndex !== null && list && list[lockedStringIndex])
+          ? list[lockedStringIndex].freq
+          : 110.0;
+        const simFreq = baseFreq + Math.sin(simPhase) * 2.2;
+        meterFill.style.width = "65%";
+        signalDb.textContent = "65%";
+        smoothFreq = simFreq;
+        lastValidTime = now;
+        updateTunerUI(smoothFreq, false);
         return;
       }
 
-      smoothFreq = smoothFreq ? (smoothFreq * 0.65 + rawFreq * 0.35) : rawFreq;
-      const freq = smoothFreq;
+      const buf = new Float32Array(analyser.fftSize);
+      analyser.getFloatTimeDomainData(buf);
 
-      let displayNote = "";
-      let cents = 0;
+      const sens = Number(sensRange.value);
+      const baseMinRms = 0.002 + ((100 - sens) / 100) * 0.025;
+      const activeRms = (now - lastValidTime < HOLD_MS) ? baseMinRms * 0.6 : baseMinRms;
+
+      const rawFreq = autoCorrelate(buf, audioCtx.sampleRate, activeRms);
+
+      if (rawFreq > 60 && rawFreq < 1050) {
+        if (smoothFreq === 0 || Math.abs(1200 * Math.log2(rawFreq / smoothFreq)) > 150) {
+          smoothFreq = rawFreq;
+        } else {
+          smoothFreq = smoothFreq * 0.72 + rawFreq * 0.28;
+        }
+        lastValidTime = now;
+        updateTunerUI(smoothFreq, false);
+      } else if (smoothFreq > 0 && (now - lastValidTime) < HOLD_MS) {
+        updateTunerUI(smoothFreq, true);
+      } else {
+        smoothFreq = 0;
+        resetTunerUI();
+      }
+    }
+
+    function updateTunerUI(freq, isHolding = false) {
+      const list = TUNINGS[currentTuning];
+      let targetName = "";
       let targetFreq = 0;
       let matchedIdx = -1;
 
-      const list = TUNINGS[currentTuning];
-
-      document.querySelectorAll(".string-btn").forEach(b => {
-        b.classList.remove("detected", "tuned");
-      });
-
-      if (currentTuning !== "chromatic" && list && list.length > 0) {
-        if (lockedStringIndex !== null && list[lockedStringIndex]) {
-          matchedIdx = lockedStringIndex;
-        } else {
-          let bestDiff = Infinity;
-          list.forEach((s, idx) => {
-            const diffCents = Math.abs(1200 * Math.log2(freq / s.freq));
-            if (diffCents < bestDiff) {
-              bestDiff = diffCents;
-              matchedIdx = idx;
-            }
-          });
-        }
-
-        const chosen = list[matchedIdx];
-        displayNote = chosen.name;
-        targetFreq = chosen.freq;
-        cents = Math.round(1200 * Math.log2(freq / targetFreq));
-        cents = Math.max(-50, Math.min(50, cents));
+      if (!list || list.length === 0) {
+        const midi = Math.round(69 + 12 * Math.log2(freq / 440));
+        targetFreq = 440 * Math.pow(2, (midi - 69) / 12);
+        const oct = Math.floor(midi / 12) - 1;
+        targetName = NOTE_DISPLAY_PT[((midi % 12) + 12) % 12] + oct;
+      } else if (lockedStringIndex !== null) {
+        matchedIdx = lockedStringIndex;
+        targetName = list[matchedIdx].name;
+        targetFreq = list[matchedIdx].freq;
       } else {
-        const info = freqToNoteInfo(freq);
-        displayNote = `${info.note}${info.octave}`;
-        targetFreq = info.targetFreq;
-        cents = Math.max(-50, Math.min(50, info.cents));
+        let minDiff = Infinity;
+        list.forEach((s, idx) => {
+          const diff = Math.abs(1200 * Math.log2(freq / s.freq));
+          if (diff < minDiff) {
+            minDiff = diff;
+            matchedIdx = idx;
+          }
+        });
+        targetName = list[matchedIdx].name;
+        targetFreq = list[matchedIdx].freq;
       }
 
-      const angle = (cents / 50) * 68;
+      const cents = Math.round(1200 * Math.log2(freq / targetFreq));
+      const clampedCents = Math.max(-50, Math.min(50, cents));
+      const angle = (clampedCents / 50) * 65;
+
       needle.style.transform = `rotate(${angle}deg)`;
+      noteName.textContent = targetName;
+      noteFreq.textContent = `${freq.toFixed(1)} Hz • ${cents > 0 ? "+" + cents : cents} cents${isHolding ? " (segurando)" : ""}`;
 
-      noteName.textContent = displayNote;
-      noteFreq.textContent = `${freq.toFixed(1)} Hz • ${cents > 0 ? "+" : ""}${cents} cents`;
+      document.querySelectorAll(".string-btn").forEach((b, i) => {
+        b.classList.remove("detected", "tuned");
+        if (i === matchedIdx) {
+          b.classList.add(Math.abs(cents) <= 5 ? "tuned" : "detected");
+        }
+      });
 
-      noteName.classList.remove("in-tune", "flat", "sharp");
-      tuneInstruction.classList.remove("ok", "warn");
-
-      const btnEl = matchedIdx >= 0 ? document.getElementById(`str-btn-${matchedIdx}`) : null;
+      noteName.className = "note-big";
+      tuneInstruction.className = "status-pill";
 
       if (Math.abs(cents) <= 5) {
         noteName.classList.add("in-tune");
-        tuneInstruction.textContent = "✓ Afinado!";
         tuneInstruction.classList.add("ok");
-        if (btnEl) btnEl.classList.add("tuned");
+        tuneInstruction.textContent = "✓ Afinado!";
       } else if (cents < -5) {
         noteName.classList.add("flat");
-        tuneInstruction.textContent = "▲ Aperte a corda (Grave)";
         tuneInstruction.classList.add("warn");
-        if (btnEl) btnEl.classList.add("detected");
+        tuneInstruction.textContent = "↑ Aperte a tarraxa (Grave)";
       } else {
         noteName.classList.add("sharp");
-        tuneInstruction.textContent = "▼ Afrouxe a corda (Agudo)";
         tuneInstruction.classList.add("warn");
-        if (btnEl) btnEl.classList.add("detected");
+        tuneInstruction.textContent = "↓ Afrouxe a tarraxa (Agudo)";
       }
     }
 
-    function resetTunerVisuals() {
-      smoothFreq = 0;
+    function resetTunerUI() {
       needle.style.transform = "rotate(0deg)";
       noteName.textContent = "--";
-      noteName.classList.remove("in-tune", "flat", "sharp");
+      noteName.className = "note-big";
       noteFreq.textContent = "0.0 Hz • 0 cents";
-      tuneInstruction.textContent = "Aguardando som...";
-      tuneInstruction.classList.remove("ok", "warn");
-      document.querySelectorAll(".string-btn").forEach(b => {
-        b.classList.remove("detected", "tuned");
-      });
+      tuneInstruction.className = "status-pill";
+      tuneInstruction.textContent = "Toque uma corda...";
+      document.querySelectorAll(".string-btn").forEach(b => b.classList.remove("detected", "tuned"));
     }
 
-    function detectChordFromFFT(freqData, sampleRate, fftSize) {
-      const chroma = new Float32Array(12);
-      const binHz = sampleRate / fftSize;
+    // ==================== ENGINE 2: ACORDES VIOLÃO (48 ACORDES + CHROMA REFINADO) ====================
+    function extractChromaFromMic() {
+      const timeBuf = new Float32Array(analyser.fftSize);
+      analyser.getFloatTimeDomainData(timeBuf);
+      let rms = 0;
+      for (let i = 0; i < timeBuf.length; i++) rms += timeBuf[i] * timeBuf[i];
+      rms = Math.sqrt(rms / timeBuf.length);
 
-      const minBin = Math.max(1, Math.floor(72 / binHz));
-      const maxBin = Math.min(freqData.length - 1, Math.ceil(1200 / binHz));
+      const pct = Math.min(100, Math.round(rms * 450));
+      meterFill.style.width = `${pct}%`;
+      signalDb.textContent = `${pct}%`;
+
+      const sens = Number(sensRange.value);
+      const minRms = 0.003 + ((100 - sens) / 100) * 0.025;
+      if (rms < minRms) return null;
+
+      const freqData = new Float32Array(analyser.frequencyBinCount);
+      analyser.getFloatFrequencyData(freqData);
+
+      const chroma = new Float32Array(12);
+      const binHz = audioCtx.sampleRate / analyser.fftSize;
+      const minBin = Math.floor(70 / binHz);
+      const maxBin = Math.min(freqData.length - 1, Math.ceil(1250 / binHz));
 
       let totalEnergy = 0;
       for (let b = minBin; b <= maxBin; b++) {
         const db = freqData[b];
-        if (db < -78) continue;
+        if (db < -76) continue;
         const mag = Math.pow(10, db / 20);
         const freq = b * binHz;
         const midi = 69 + 12 * Math.log2(freq / 440);
@@ -1313,39 +1510,40 @@
         if (chroma[i] > maxChroma) maxChroma = chroma[i];
       }
 
-      for (let i = 0; i < 12; i++) {
-        const norm = maxChroma > 0 ? chroma[i] / maxChroma : 0;
-        const bar = document.getElementById(`cbar-${i}`);
-        if (bar) {
-          bar.style.height = `${Math.max(4, Math.round(norm * 100))}%`;
-          bar.classList.toggle("hot", norm > 0.55);
-        }
-      }
+      if (maxChroma === 0 || totalEnergy < 0.00004) return null;
+      return Array.from(chroma, v => v / maxChroma);
+    }
 
-      if (maxChroma === 0 || totalEnergy < 0.00005) return null;
-
-      const normChroma = new Float32Array(12);
-      for (let i = 0; i < 12; i++) {
-        normChroma[i] = chroma[i] / maxChroma;
-      }
-
+    function matchBestChordFromChroma(normChroma) {
       let bestChord = null;
       let bestScore = -999;
 
       for (const [chordName, data] of Object.entries(CHORD_SHAPES)) {
         const targetIndices = data.notes.map(n => NOTE_STRINGS.indexOf(n));
-        let score = 0;
+        let presentSum = 0;
+        let missingPenalty = 0;
+        let outsidePenalty = 0;
 
-        for (let i = 0; i < 12; i++) {
-          if (targetIndices.includes(i)) {
-            score += normChroma[i] * 1.4;
-          } else {
-            score -= normChroma[i] * 0.65;
+        for (let idx = 0; idx < targetIndices.length; idx++) {
+          const pc = targetIndices[idx];
+          const val = normChroma[pc];
+          const rootWeight = (idx === 0) ? 1.35 : 1.0;
+          presentSum += val * rootWeight;
+          // Penaliza fortemente se uma nota essencial do acorde (como a 3ª ou 7ª) estiver ausente
+          if (val < 0.22) {
+            missingPenalty += (0.22 - val) * 1.4;
           }
         }
 
-        // Slight bonus for root note presence
-        score += normChroma[targetIndices[0]] * 0.25;
+        for (let pc = 0; pc < 12; pc++) {
+          if (!targetIndices.includes(pc) && normChroma[pc] > 0.25) {
+            outsidePenalty += normChroma[pc] * 0.95;
+          }
+        }
+
+        const avgIn = presentSum / targetIndices.length;
+        const avgOut = outsidePenalty / (12 - targetIndices.length);
+        const score = avgIn - avgOut - missingPenalty;
 
         if (score > bestScore) {
           bestScore = score;
@@ -1353,41 +1551,119 @@
         }
       }
 
-      return bestScore > 0.9 ? bestChord : null;
+      return (bestChord && bestScore > 0.24) ? bestChord : null;
     }
 
-    function updateChordUI(candidateChord) {
-      if (candidateChord) {
-        chordHistory.push(candidateChord);
-        if (chordHistory.length > 7) chordHistory.shift();
-      } else {
-        if (chordHistory.length > 0) chordHistory.shift();
-      }
+    function runGuitarChordsEngine(now) {
+      if (isSimulating) {
+        const demoChords = ["C", "Am7", "Dm7", "G7", "Fmaj7", "Bm7", "E7", "Dsus4"];
+        if (now - simChordTimer > 2200) {
+          simChordTimer = now;
+          simChordIdx = (simChordIdx + 1) % demoChords.length;
+        }
+        const activeDemo = demoChords[simChordIdx];
+        const shape = CHORD_SHAPES[activeDemo];
 
-      if (chordHistory.length === 0) {
-        detectedChordEl.textContent = "--";
-        detectedChordFullEl.textContent = "Toque um acorde limpo no violão";
+        meterFill.style.width = "72%";
+        signalDb.textContent = "72%";
+
+        NOTE_STRINGS.forEach((n, idx) => {
+          const isNoteInChord = shape.notes.includes(n);
+          const pct = isNoteInChord ? (78 + Math.sin(now * 0.01 + idx) * 16) : 6;
+          const bar = document.getElementById(`cbar-${idx}`);
+          if (bar) {
+            bar.style.height = `${Math.round(pct)}%`;
+            bar.classList.toggle("hot", isNoteInChord);
+          }
+        });
+
+        detectedChordEl.textContent = activeDemo;
+        detectedChordFullEl.textContent = `${shape.full} (Simulação)`;
+        if (selectedChordKey !== activeDemo) selectChordDiagram(activeDemo);
         return;
       }
 
-      const counts = {};
-      chordHistory.forEach(c => { counts[c] = (counts[c] || 0) + 1; });
-      let winner = chordHistory[chordHistory.length - 1];
-      let maxCount = 0;
-      for (const [k, cnt] of Object.entries(counts)) {
-        if (cnt >= maxCount) {
-          maxCount = cnt;
-          winner = k;
+      const normChroma = extractChromaFromMic();
+      if (!normChroma) {
+        if (stableChordName && (now - lastChordHoldTime) < 1700) return;
+        resetChordUI();
+        return;
+      }
+
+      for (let i = 0; i < 12; i++) {
+        const bar = document.getElementById(`cbar-${i}`);
+        if (bar) {
+          bar.style.height = `${Math.max(5, Math.round(normChroma[i] * 100))}%`;
+          bar.classList.toggle("hot", normChroma[i] > 0.5);
         }
       }
 
-      const info = CHORD_SHAPES[winner];
-      detectedChordEl.textContent = winner;
-      detectedChordFullEl.textContent = info ? info.full : "";
-      if (info && winner !== selectedChordKey) {
-        selectChordDiagram(winner);
+      const candidate = matchBestChordFromChroma(normChroma);
+      if (candidate) {
+        chordHistory.push(candidate);
+        if (chordHistory.length > 10) chordHistory.shift();
+
+        const counts = {};
+        let topChord = candidate;
+        let topCount = 0;
+        for (const c of chordHistory) {
+          counts[c] = (counts[c] || 0) + 1;
+          if (counts[c] > topCount) {
+            topCount = counts[c];
+            topChord = c;
+          }
+        }
+
+        if (topCount >= 4) {
+          stableChordName = topChord;
+          lastChordHoldTime = now;
+          const shape = CHORD_SHAPES[topChord];
+          detectedChordEl.textContent = topChord;
+          detectedChordFullEl.textContent = shape.full;
+          if (selectedChordKey !== topChord) selectChordDiagram(topChord);
+        }
       }
     }
+
+    function resetChordUI() {
+      chordHistory = [];
+      stableChordName = null;
+      detectedChordEl.textContent = "--";
+      detectedChordFullEl.textContent = "Toque um acorde limpo no violão";
+      for (let i = 0; i < 12; i++) {
+        const bar = document.getElementById(`cbar-${i}`);
+        if (bar) {
+          bar.style.height = "5%";
+          bar.classList.remove("hot");
+        }
+      }
+    }
+
+    // Dicionário de Acordes com Busca e Filtro
+    function renderChordDict() {
+      const query = (chordSearch.value || "").trim().toLowerCase();
+      const typeFilter = chordTypeFilter.value;
+      chordDict.innerHTML = "";
+
+      CHORD_KEYS.forEach(key => {
+        const item = CHORD_SHAPES[key];
+        if (typeFilter !== "all" && item.type !== typeFilter) return;
+        if (query && !key.toLowerCase().includes(query) && !item.full.toLowerCase().includes(query)) return;
+
+        const btn = document.createElement("button");
+        btn.className = "chord-chip" + (key === selectedChordKey ? " selected" : "");
+        btn.textContent = key;
+        btn.dataset.chord = key;
+        btn.addEventListener("click", () => {
+          selectChordDiagram(key);
+          playChordStrum(key);
+        });
+        chordDict.appendChild(btn);
+      });
+    }
+
+    chordSearch.addEventListener("input", renderChordDict);
+    chordTypeFilter.addEventListener("change", renderChordDict);
 
     function selectChordDiagram(chordKey) {
       const shape = CHORD_SHAPES[chordKey];
@@ -1399,59 +1675,55 @@
       });
 
       diagramTitle.textContent = `Acorde: ${chordKey}`;
-      diagramNotes.innerHTML = "";
-      shape.notes.forEach(n => {
-        const span = document.createElement("span");
-        span.className = "badge-note";
-        span.textContent = n;
-        diagramNotes.appendChild(span);
-      });
+      diagramNotes.innerHTML = shape.notes.map(n => {
+        const idx = NOTE_STRINGS.indexOf(n);
+        return `<span class="badge-note">${idx >= 0 ? NOTE_DISPLAY_PT[idx] : n}</span>`;
+      }).join("");
 
       drawFretboardSVG(shape);
     }
 
     function drawFretboardSVG(shape) {
-      const w = 120, h = 145;
-      const startX = 22, endX = 102;
-      const startY = 34, fretGap = 22;
-      const numFrets = 4;
-      const stringGap = (endX - startX) / 5;
+      const frets = shape.frets;
+      const fingers = shape.fingers;
+      const playedFrets = frets.filter(f => f > 0);
+      const minFret = playedFrets.length ? Math.min(...playedFrets) : 1;
+      const maxFret = playedFrets.length ? Math.max(...playedFrets) : 4;
+      const startFret = maxFret > 4 ? minFret : 1;
 
-      const positiveFrets = shape.frets.filter(f => f > 0);
-      const maxFret = positiveFrets.length ? Math.max(...positiveFrets) : 3;
-      const baseFret = maxFret > 4 ? Math.min(...positiveFrets) : 1;
+      const x0 = 24, y0 = 24, w = 84, h = 108;
+      const stringGap = w / 5;
+      const fretGap = h / 4;
+      let svg = "";
 
-      let svg = `<rect x="0" y="0" width="${w}" height="${h}" rx="12" fill="#090d16" />`;
-
-      if (baseFret === 1) {
-        svg += `<line x1="${startX}" y1="${startY}" x2="${endX}" y2="${startY}" stroke="#f9fafb" stroke-width="4" />`;
+      if (startFret === 1) {
+        svg += `<line x1="${x0 - 1}" y1="${y0}" x2="${x0 + w + 1}" y2="${y0}" stroke="#f9fafb" stroke-width="4" stroke-linecap="round" />`;
       } else {
-        svg += `<text x="9" y="${startY + 14}" fill="#9ca3af" font-size="10" font-weight="bold">${baseFret}ª</text>`;
-        svg += `<line x1="${startX}" y1="${startY}" x2="${endX}" y2="${startY}" stroke="#4b5563" stroke-width="2" />`;
+        svg += `<text x="5" y="${y0 + fretGap * 0.65}" fill="#9ca3af" font-size="11" font-weight="bold">${startFret}ª</text>`;
       }
 
-      for (let f = 1; f <= numFrets; f++) {
-        const y = startY + f * fretGap;
-        svg += `<line x1="${startX}" y1="${y}" x2="${endX}" y2="${y}" stroke="#374151" stroke-width="1.5" />`;
+      for (let f = 0; f <= 4; f++) {
+        const y = y0 + f * fretGap;
+        svg += `<line x1="${x0}" y1="${y}" x2="${x0 + w}" y2="${y}" stroke="#4b5563" stroke-width="1.5" />`;
       }
 
       for (let s = 0; s < 6; s++) {
-        const x = startX + s * stringGap;
-        svg += `<line x1="${x}" y1="${startY}" x2="${x}" y2="${startY + numFrets * fretGap}" stroke="#6b7280" stroke-width="1.2" />`;
+        const x = x0 + s * stringGap;
+        const thickness = 2.2 - s * 0.22;
+        svg += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + h}" stroke="#9ca3af" stroke-width="${thickness}" />`;
 
-        const fretVal = shape.frets[s];
-        if (fretVal === -1) {
-          svg += `<text x="${x}" y="22" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">X</text>`;
-        } else if (fretVal === 0) {
-          svg += `<circle cx="${x}" cy="18" r="4.5" fill="none" stroke="#10b981" stroke-width="1.8" />`;
+        const fret = frets[s];
+        if (fret === -1) {
+          svg += `<text x="${x}" y="${y0 - 7}" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">×</text>`;
+        } else if (fret === 0) {
+          svg += `<circle cx="${x}" cy="${y0 - 10}" r="4" fill="none" stroke="#10b981" stroke-width="1.8" />`;
         } else {
-          const relFret = fretVal - baseFret + 1;
-          if (relFret >= 1 && relFret <= numFrets) {
-            const cy = startY + (relFret - 0.5) * fretGap;
-            const finger = shape.fingers[s] || "";
+          const relFret = fret - startFret + 1;
+          if (relFret >= 1 && relFret <= 4) {
+            const cy = y0 + (relFret - 0.5) * fretGap;
             svg += `<circle cx="${x}" cy="${cy}" r="7.5" fill="#10b981" />`;
-            if (finger) {
-              svg += `<text x="${x}" y="${cy + 3.5}" fill="#052e16" font-size="9.5" font-weight="800" text-anchor="middle">${finger}</text>`;
+            if (fingers[s] > 0) {
+              svg += `<text x="${x}" y="${cy + 3.5}" fill="#052e16" font-size="10" font-weight="800" text-anchor="middle">${fingers[s]}</text>`;
             }
           }
         }
@@ -1460,85 +1732,486 @@
       chordSvg.innerHTML = svg;
     }
 
-    function runSimulationFrame(now) {
-      const elapsed = (now - simStartTime) / 1000;
-      const simRms = 0.09 + 0.04 * Math.sin(elapsed * 3.1);
-      updateMeter(simRms);
+    btnPlayChord.addEventListener("click", () => {
+      playChordStrum(selectedChordKey);
+    });
 
-      if (activeTab === "tuner") {
-        const list = TUNINGS[currentTuning];
-        let baseFreq = 110.0;
-        if (lockedStringIndex !== null && list && list[lockedStringIndex]) {
-          baseFreq = list[lockedStringIndex].freq;
-        } else if (list && list.length > 0) {
-          const idx = Math.floor(elapsed * 0.5) % list.length;
-          baseFreq = list[idx].freq;
-        }
-        const simCents = Math.sin(elapsed * 1.4) * 24;
-        const simFreq = baseFreq * Math.pow(2, simCents / 1200);
-        updateTunerFromFreq(simFreq);
-      } else {
-        const keys = Object.keys(CHORD_SHAPES);
-        const demoKeys = ["C", "G", "Am", "F", "D", "Em"];
-        const chordKey = demoKeys[Math.floor(elapsed * 0.65) % demoKeys.length];
-        const shape = CHORD_SHAPES[chordKey];
+    // ==================== ENGINE 3: TECLADO (WEB MIDI + MIC + VIRTUAL PIANO) ====================
+    function buildPianoKeyboard() {
+      // 2 oitavas: C3 (MIDI 48) até B4 (MIDI 71) -> 14 teclas brancas, 10 pretas
+      pianoKeysEl.innerHTML = "";
+      const startMidi = 48; // C3
+      const endMidi = 71;   // B4
+      const whiteMidis = [];
 
-        for (let i = 0; i < 12; i++) {
-          const noteNameStr = NOTE_STRINGS[i];
-          const isInChord = shape.notes.includes(noteNameStr);
-          const heightPct = isInChord
-            ? 75 + Math.round(20 * Math.sin(elapsed * 4 + i))
-            : 6 + Math.round(5 * Math.abs(Math.cos(elapsed * 2 + i)));
-          const bar = document.getElementById(`cbar-${i}`);
-          if (bar) {
-            bar.style.height = `${heightPct}%`;
-            bar.classList.toggle("hot", isInChord);
-          }
-        }
-        updateChordUI(chordKey);
+      for (let m = startMidi; m <= endMidi; m++) {
+        const pc = m % 12;
+        const isBlack = [1, 3, 6, 8, 10].includes(pc);
+        if (!isBlack) whiteMidis.push(m);
       }
+
+      const whiteCount = whiteMidis.length; // 14
+
+      // Renderiza teclas brancas
+      whiteMidis.forEach((m, wIdx) => {
+        const pc = m % 12;
+        const oct = Math.floor(m / 12) - 1;
+        const key = document.createElement("div");
+        key.className = "key-white";
+        key.dataset.midi = m;
+        key.dataset.pc = pc;
+        key.textContent = `${NOTE_DISPLAY_PT[pc]}${oct}`;
+
+        key.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          mousePressedNotes.add(m);
+          playPianoNote(m, 0.35, 1.4);
+          updateKeyboardAnalysis();
+        });
+        const releaseMouse = () => {
+          if (mousePressedNotes.has(m)) {
+            mousePressedNotes.delete(m);
+            updateKeyboardAnalysis();
+          }
+        };
+        key.addEventListener("pointerup", releaseMouse);
+        key.addEventListener("pointerleave", releaseMouse);
+
+        pianoKeysEl.appendChild(key);
+      });
+
+      // Renderiza teclas pretas posicionadas sobre as junções
+      let whiteIndexTracker = -1;
+      for (let m = startMidi; m <= endMidi; m++) {
+        const pc = m % 12;
+        const isBlack = [1, 3, 6, 8, 10].includes(pc);
+        if (!isBlack) {
+          whiteIndexTracker++;
+        } else {
+          const bKey = document.createElement("div");
+          bKey.className = "key-black";
+          bKey.dataset.midi = m;
+          bKey.dataset.pc = pc;
+          bKey.textContent = NOTE_DISPLAY_PT[pc];
+
+          const leftPct = ((whiteIndexTracker + 1) / whiteCount) * 100 - 2.3;
+          bKey.style.left = `${leftPct}%`;
+
+          bKey.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            mousePressedNotes.add(m);
+            playPianoNote(m, 0.35, 1.4);
+            updateKeyboardAnalysis();
+          });
+          const releaseMouse = () => {
+            if (mousePressedNotes.has(m)) {
+              mousePressedNotes.delete(m);
+              updateKeyboardAnalysis();
+            }
+          };
+          bKey.addEventListener("pointerup", releaseMouse);
+          bKey.addEventListener("pointerleave", releaseMouse);
+
+          pianoKeysEl.appendChild(bKey);
+        }
+      }
+
+      // Popula seletor de acordes do teclado
+      kbChordSelect.innerHTML = "";
+      CHORD_KEYS.forEach(k => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = `${k} (${CHORD_SHAPES[k].full})`;
+        kbChordSelect.appendChild(opt);
+      });
+
+      kbChordSelect.addEventListener("change", () => {
+        applyKbChordGuide(kbChordSelect.value);
+      });
+
+      btnPlayKbChord.addEventListener("click", () => {
+        const k = kbChordSelect.value;
+        applyKbChordGuide(k);
+        playKbChordNotes(k);
+      });
     }
 
-    function loop() {
-      if (!isListening && !isSimulating) return;
+    function applyKbChordGuide(chordKey) {
+      const shape = CHORD_SHAPES[chordKey];
+      if (!shape) return;
+      kbGuidePitchClasses = new Set(shape.notes.map(n => NOTE_STRINGS.indexOf(n)));
+      refreshPianoHighlights(new Set());
+    }
 
-      if (isSimulating) {
-        runSimulationFrame(performance.now());
-        rafId = requestAnimationFrame(loop);
+    function playKbChordNotes(chordKey) {
+      const shape = CHORD_SHAPES[chordKey];
+      if (!shape) return;
+      const rootPc = NOTE_STRINGS.indexOf(shape.notes[0]);
+      const baseMidi = 48 + rootPc; // C3..B3
+      const midis = [baseMidi];
+
+      shape.notes.slice(1).forEach(n => {
+        const pc = NOTE_STRINGS.indexOf(n);
+        let m = 48 + pc;
+        if (m <= baseMidi) m += 12;
+        midis.push(m);
+      });
+
+      midis.forEach((m, idx) => {
+        playPianoNote(m, 0.24, 1.8, idx * 0.03);
+      });
+    }
+
+    async function initWebMIDI() {
+      if (!navigator.requestMIDIAccess) {
+        midiDeviceName.textContent = "🎹 Microfone / Clique (MIDI não suportado)";
         return;
       }
 
-      if (analyser && audioCtx) {
-        const minRms = getMinRms();
-        if (activeTab === "tuner") {
-          const timeBuf = new Float32Array(analyser.fftSize);
-          analyser.getFloatTimeDomainData(timeBuf);
-          const pitch = autoCorrelate(timeBuf, audioCtx.sampleRate, minRms);
-          if (pitch > 0) {
-            updateTunerFromFreq(pitch);
-          } else {
-            resetTunerVisuals();
-          }
-        } else {
-          const timeBuf = new Float32Array(analyser.fftSize);
-          analyser.getFloatTimeDomainData(timeBuf);
-          let rms = 0;
-          for (let i = 0; i < timeBuf.length; i++) rms += timeBuf[i] * timeBuf[i];
-          rms = Math.sqrt(rms / timeBuf.length);
-          updateMeter(rms);
+      try {
+        midiAccess = await navigator.requestMIDIAccess();
+        attachMidiInputs();
+        midiAccess.onstatechange = () => attachMidiInputs();
+      } catch (_) {
+        midiDeviceName.textContent = "🎹 Modo Microfone / Clique";
+      }
+    }
 
-          const freqData = new Float32Array(analyser.frequencyBinCount);
-          analyser.getFloatFrequencyData(freqData);
-          if (rms >= minRms) {
-            const chord = detectChordFromFFT(freqData, audioCtx.sampleRate, analyser.fftSize);
-            updateChordUI(chord);
-          } else {
-            updateChordUI(null);
+    function attachMidiInputs() {
+      if (!midiAccess) return;
+      const inputs = Array.from(midiAccess.inputs.values());
+      if (inputs.length > 0) {
+        midiConnectedName = inputs[0].name || "Controlador MIDI USB";
+        midiStatusBadge.classList.add("connected");
+        midiDeviceName.textContent = `🎹 MIDI: ${midiConnectedName}`;
+        inputs.forEach(input => {
+          input.onmidimessage = handleMidiMessage;
+        });
+      } else {
+        midiConnectedName = "";
+        midiStatusBadge.classList.remove("connected");
+        midiDeviceName.textContent = "🎹 Modo Microfone / Clique";
+      }
+    }
+
+    function handleMidiMessage(msg) {
+      const [status, data1, data2] = msg.data;
+      const command = status & 0xf0;
+
+      // Note On (0x90 com velocity > 0)
+      if (command === 0x90 && data2 > 0) {
+        heldMidiNotes.add(data1);
+        sustainedMidiNotes.delete(data1);
+        kbGuidePitchClasses.clear();
+        if (activeTab === "keyboard") {
+          updateKeyboardAnalysis();
+        }
+      }
+      // Note Off (0x80 ou 0x90 com velocity === 0)
+      else if (command === 0x80 || (command === 0x90 && data2 === 0)) {
+        heldMidiNotes.delete(data1);
+        if (sustainPedalDown) {
+          sustainedMidiNotes.add(data1);
+        }
+        if (activeTab === "keyboard") {
+          updateKeyboardAnalysis();
+        }
+      }
+      // Control Change: Sustain Pedal (CC 64)
+      else if (command === 0xb0 && data1 === 64) {
+        sustainPedalDown = data2 >= 64;
+        midiSustainFlag.textContent = `Sustain: ${sustainPedalDown ? "On" : "Off"}`;
+        if (!sustainPedalDown) {
+          sustainedMidiNotes.clear();
+          if (activeTab === "keyboard") {
+            updateKeyboardAnalysis();
+          }
+        }
+      }
+    }
+
+    function getActiveMidiSet() {
+      const combined = new Set([...heldMidiNotes, ...sustainedMidiNotes, ...mousePressedNotes]);
+      return combined;
+    }
+
+    function analyzeMidiNotes(noteSet) {
+      const sorted = Array.from(noteSet).sort((a, b) => a - b);
+      const lowestMidi = sorted[0];
+      const bassPc = lowestMidi % 12;
+
+      const uniquePcs = Array.from(new Set(sorted.map(m => m % 12)));
+      const noteNames = sorted.map(m => `${NOTE_DISPLAY_PT[m % 12]}${Math.floor(m / 12) - 1}`);
+
+      // 1 nota tocada
+      if (uniquePcs.length === 1) {
+        const oct = Math.floor(lowestMidi / 12) - 1;
+        return {
+          title: `${NOTE_DISPLAY_PT[bassPc]}${oct}`,
+          subtitle: `Nota única (MIDI ${lowestMidi})`,
+          noteNames,
+          activeMidis: noteSet
+        };
+      }
+
+      // 2 notas tocadas (Intervalo)
+      if (uniquePcs.length === 2) {
+        const diff = (uniquePcs[1] - uniquePcs[0] + 12) % 12;
+        const intervalNames = {
+          1: "2ª Menor", 2: "2ª Maior", 3: "3ª Menor", 4: "3ª Maior",
+          5: "4ª Justa", 6: "Trítono", 7: "5ª Justa (Power Chord)",
+          8: "6ª Menor", 9: "6ª Maior", 10: "7ª Menor", 11: "7ª Maior"
+        };
+        return {
+          title: `${NOTE_DISPLAY_PT[uniquePcs[0]]} + ${NOTE_DISPLAY_PT[uniquePcs[1]]}`,
+          subtitle: `Intervalo: ${intervalNames[diff] || "Díade"}`,
+          noteNames,
+          activeMidis: noteSet
+        };
+      }
+
+      // 3 ou mais notas -> Busca melhor acorde e detecta inversão (slash chord)
+      let bestMatch = null;
+      let bestScore = -999;
+
+      for (let root = 0; root < 12; root++) {
+        if (!uniquePcs.includes(root)) continue;
+        const relIntervals = uniquePcs.map(pc => (pc - root + 12) % 12).sort((a, b) => a - b);
+
+        for (const formula of MIDI_CHORD_FORMULAS) {
+          const matchedCount = formula.intervals.filter(iv => relIntervals.includes(iv)).length;
+          const missingCount = formula.intervals.length - matchedCount;
+          const extraCount = relIntervals.length - matchedCount;
+
+          if (missingCount === 0 && extraCount <= 1) {
+            let score = matchedCount * 10 - extraCount * 4;
+            if (root === bassPc) score += 3; // Favorece posição fundamental
+            if (score > bestScore) {
+              bestScore = score;
+              bestMatch = { root, formula };
+            }
           }
         }
       }
 
+      if (bestMatch) {
+        const rootName = NOTE_DISPLAY_PT[bestMatch.root];
+        const slash = (bestMatch.root !== bassPc) ? `/${NOTE_DISPLAY_PT[bassPc]}` : "";
+        return {
+          title: `${rootName}${bestMatch.formula.suffix}${slash}`,
+          subtitle: `${rootName} ${bestMatch.formula.full}${slash ? ` (Baixo em ${NOTE_DISPLAY_PT[bassPc]})` : ""}`,
+          noteNames,
+          activeMidis: noteSet
+        };
+      }
+
+      return {
+        title: uniquePcs.map(pc => NOTE_DISPLAY_PT[pc]).join(" - "),
+        subtitle: "Cluster / Acorde personalizado",
+        noteNames,
+        activeMidis: noteSet
+      };
+    }
+
+    function refreshPianoHighlights(activeMidiSet) {
+      const activePcs = new Set(Array.from(activeMidiSet).map(m => m % 12));
+
+      document.querySelectorAll(".key-white, .key-black").forEach(el => {
+        const m = Number(el.dataset.midi);
+        const pc = Number(el.dataset.pc);
+        const isPlayed = activeMidiSet.has(m) || (activeMidiSet.size > 0 && activePcs.has(pc));
+        const isGuide = activeMidiSet.size === 0 && kbGuidePitchClasses.has(pc);
+
+        el.classList.toggle("active", isPlayed);
+        el.classList.toggle("guide", isGuide);
+      });
+    }
+
+    function updateKeyboardAnalysis(micFallbackResult = null) {
+      const activeMidis = getActiveMidiSet();
+
+      if (activeMidis.size > 0) {
+        const res = analyzeMidiNotes(activeMidis);
+        kbDetectedChord.textContent = res.title;
+        kbDetectedSub.textContent = res.subtitle;
+        kbNotesBadges.innerHTML = res.noteNames.map(n => `<span class="badge-note">${n}</span>`).join("");
+        refreshPianoHighlights(activeMidis);
+        return;
+      }
+
+      if (micFallbackResult) {
+        kbDetectedChord.textContent = micFallbackResult.title;
+        kbDetectedSub.textContent = micFallbackResult.subtitle;
+        kbNotesBadges.innerHTML = micFallbackResult.notes.map(n => {
+          const idx = NOTE_STRINGS.indexOf(n);
+          return `<span class="badge-note">${idx >= 0 ? NOTE_DISPLAY_PT[idx] : n}</span>`;
+        }).join("");
+        const pcSet = new Set(micFallbackResult.notes.map(n => NOTE_STRINGS.indexOf(n)));
+        document.querySelectorAll(".key-white, .key-black").forEach(el => {
+          const pc = Number(el.dataset.pc);
+          el.classList.toggle("active", pcSet.has(pc));
+          el.classList.remove("guide");
+        });
+        return;
+      }
+
+      kbDetectedChord.textContent = "--";
+      kbDetectedSub.textContent = midiConnectedName
+        ? `Toque no ${midiConnectedName} ou clique nas teclas`
+        : "Toque nas teclas abaixo ou ative o Microfone";
+      kbNotesBadges.innerHTML = "";
+      refreshPianoHighlights(new Set());
+    }
+
+    function runKeyboardEngine(now) {
+      // Se há teclas MIDI ou cliques ativos na tela, MIDI tem prioridade absoluta
+      if (getActiveMidiSet().size > 0) {
+        updateKeyboardAnalysis();
+        return;
+      }
+
+      if (isSimulating) {
+        const demoKb = ["Cmaj7", "Am7", "Dm7", "G7", "Fmaj7", "Em7"];
+        if (now - simChordTimer > 2200) {
+          simChordTimer = now;
+          simChordIdx = (simChordIdx + 1) % demoKb.length;
+        }
+        const key = demoKb[simChordIdx];
+        const shape = CHORD_SHAPES[key];
+        meterFill.style.width = "68%";
+        signalDb.textContent = "68%";
+        updateKeyboardAnalysis({
+          title: key,
+          subtitle: `${shape.full} (Simulação Teclado)`,
+          notes: shape.notes
+        });
+        return;
+      }
+
+      if (!isListening || !analyser) return;
+
+      const normChroma = extractChromaFromMic();
+      if (!normChroma) {
+        updateKeyboardAnalysis();
+        return;
+      }
+
+      const candidate = matchBestChordFromChroma(normChroma);
+      if (candidate && CHORD_SHAPES[candidate]) {
+        const shape = CHORD_SHAPES[candidate];
+        updateKeyboardAnalysis({
+          title: candidate,
+          subtitle: `${shape.full} (via Microfone)`,
+          notes: shape.notes
+        });
+      }
+    }
+
+    // ==================== LOOP PRINCIPAL ISOLADO ====================
+    function loop() {
+      if (!isListening && !isSimulating) return;
+      const now = performance.now();
+
+      if (activeTab === "tuner") {
+        runTunerEngine(now);
+      } else if (activeTab === "chords") {
+        runGuitarChordsEngine(now);
+      } else if (activeTab === "keyboard") {
+        runKeyboardEngine(now);
+      }
+
       rafId = requestAnimationFrame(loop);
+    }
+
+    // ==================== SÍNTESE DE ÁUDIO (VIOLÃO & PIANO) ====================
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playReferenceTone(freq, startTimeOffset = 0, duration = 1.8, volume = 0.34) {
+      ensureAudioCtx();
+      const now = audioCtx.currentTime + startTimeOffset;
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const subGain = audioCtx.createGain();
+
+      osc1.type = "triangle";
+      osc2.type = "sine";
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      subGain.gain.setValueAtTime(0.22, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc1.connect(gain);
+      osc2.connect(subGain);
+      subGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.05);
+      osc2.stop(now + duration + 0.05);
+    }
+
+    function playChordStrum(chordKey) {
+      const shape = CHORD_SHAPES[chordKey];
+      if (!shape) return;
+      ensureAudioCtx();
+
+      let strumDelay = 0;
+      shape.frets.forEach((fret, stringIdx) => {
+        if (fret >= 0) {
+          const freq = OPEN_STRING_FREQS[stringIdx] * Math.pow(2, fret / 12);
+          playReferenceTone(freq, strumDelay, 2.1, 0.18);
+          strumDelay += 0.055;
+        }
+      });
+    }
+
+    function playPianoNote(midiNote, volume = 0.28, duration = 1.5, offset = 0) {
+      ensureAudioCtx();
+      const freq = 440 * Math.pow(2, (midiNote - 69) / 12);
+      const now = audioCtx.currentTime + offset;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc1.type = "triangle";
+      osc2.type = "sine";
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(freq * 5, now);
+      filter.frequency.exponentialRampToValueAtTime(freq * 1.5, now + duration);
+
+      const overtoneGain = audioCtx.createGain();
+      overtoneGain.gain.setValueAtTime(0.18, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc1.connect(filter);
+      osc2.connect(overtoneGain);
+      overtoneGain.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.05);
+      osc2.stop(now + duration + 0.05);
     }
 
     initUI();
